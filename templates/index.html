@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcadBot — AI Academic Support Chatbot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">🎓</div>
+  <div>
+    <div class="topbar-title">AcadBot</div>
+    <div class="topbar-sub">AI Academic Support</div>
+  </div>
+  <div class="topbar-right">
+    <span class="model-badge">Gemini 2.5 Flash</span>
+    <button class="key-btn" onclick="toggleKeyPanel()">🔑 API Key</button>
+    <div class="status-dot" id="status-dot"></div>
+  </div>
+</div>
+
+<!-- API KEY PANEL -->
+<div id="key-panel">
+  <span class="key-label">🔑 Enter your Gemini API key:</span>
+  <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off"/>
+  <button class="btn-green" onclick="connectAPI()">Connect</button>
+  <button class="btn-outline" onclick="window.open('https://aistudio.google.com/app/apikey','_blank')">Get free key ↗</button>
+  <span id="key-status"></span>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="section-label">Topics</div>
+      <button class="topic-btn active" data-topic="syllabus"    onclick="setTopic(this)">📚 Syllabus</button>
+      <button class="topic-btn"        data-topic="exams"       onclick="setTopic(this)">📝 Exam Rules</button>
+      <button class="topic-btn"        data-topic="assessments" onclick="setTopic(this)">📊 Assessments</button>
+      <button class="topic-btn"        data-topic="deadlines"   onclick="setTopic(this)">📅 Deadlines</button>
+      <button class="topic-btn"        data-topic="procedures"  onclick="setTopic(this)">📋 Procedures</button>
+      <button class="topic-btn"        data-topic="general"     onclick="setTopic(this)">💬 General</button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section">
+      <div class="section-label">Chat History</div>
+      <div id="history-list"><div class="no-history">No history yet</div></div>
+    </div>
+
+    <div style="flex:1"></div>
+    <div class="sidebar-divider"></div>
+
+    <div class="analytics-card">
+      <div class="analytics-title">Session Analytics</div>
+      <div class="stat-row">Queries handled   <span class="stat-val" id="a-queries">0</span></div>
+      <div class="stat-row">Files analysed    <span class="stat-val" id="a-files">0</span></div>
+      <div class="stat-row">Docs generated    <span class="stat-val" id="a-docs">0</span></div>
+      <div class="stat-row">Accuracy est.     <span class="stat-val">94%</span></div>
+    </div>
+
+    <button class="new-chat-btn" onclick="newChat()">＋ New Chat</button>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="chat-main">
+    <div class="chat-header">
+      <div class="bot-av">🎓</div>
+      <div>
+        <div class="ch-title">AcadBot</div>
+        <div class="ch-sub" id="ch-topic">Topic: Syllabus</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Export chat as PDF"  onclick="exportChat('pdf')">📄 Export PDF</button>
+        <button class="icon-btn" title="Export chat as DOCX" onclick="exportChat('docx')">📃 Export DOCX</button>
+        <button class="icon-btn" title="Clear chat"          onclick="newChat()">🗑️ Clear</button>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages" id="messages">
+      <div class="empty-state" id="empty-state">
+        <div class="es-icon">🎓</div>
+        <h2>Hello! I'm AcadBot</h2>
+        <p>Ask me anything about your syllabus, exams, assessments, deadlines, or procedures.<br>
+        You can also <strong>upload files, PDFs, or images</strong> of your syllabus and I'll read them!</p>
+        <div class="es-features">
+          <span>📄 Read PDFs</span>
+          <span>🖼️ Read Images</span>
+          <span>📝 Read DOCX/TXT</span>
+          <span>⬇️ Generate PDF/DOCX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK CHIPS -->
+    <div class="chips-bar" id="chips-bar"></div>
+
+    <!-- INPUT BAR -->
+    <div class="input-bar">
+      <div class="input-wrap">
+        <div id="file-chips"></div>
+        <div class="input-inner">
+          <textarea id="chat-input" placeholder="Ask about syllabus, exams, deadlines… or attach a file" rows="1"></textarea>
+          <button class="attach-btn" title="Attach file" onclick="document.getElementById('file-input').click()">📎</button>
+        </div>
+      </div>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      </button>
+    </div>
+    <div class="input-hint">Supports PDF, DOCX, TXT, JPG, PNG, CSV · Enter to send · Shift+Enter for new line</div>
+    <input type="file" id="file-input" style="display:none" multiple
+      accept=".pdf,.docx,.txt,.csv,.jpg,.jpeg,.png,.gif,.webp"
+      onchange="handleFiles(event)">
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+<script src="{{ url_for('static', filename='js/fileHandler.js') }}"></script>
+<script src="{{ url_for('static', filename='js/docGen.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
